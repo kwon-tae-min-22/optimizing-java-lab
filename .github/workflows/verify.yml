@@ -1,0 +1,41 @@
+name: Verify
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: "9.6.1"
+
+      - name: Verify repository structure
+        run: bash scripts/verify-repository.sh --structure-only
+
+      - name: Run correctness tests and compile JMH sources
+        run: >
+          gradle
+          :labs:001-autoboxing-allocation:test
+          :labs:001-autoboxing-allocation:jmhClasses
+          --no-daemon
+          --stacktrace

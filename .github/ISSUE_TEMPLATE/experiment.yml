@@ -1,0 +1,70 @@
+name: JVM experiment
+description: Define one reproducible learning experiment
+title: "[Experiment] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write the hypothesis before the first measurement. AI may critique it, but the learner must own the prediction.
+
+  - type: input
+    id: book-context
+    attributes:
+      label: Book context
+      description: Chapter, section, or JVM concept
+      placeholder: "Chapter / section / concept"
+    validations:
+      required: true
+
+  - type: textarea
+    id: research-question
+    attributes:
+      label: Research question
+      description: Ask one focused, measurable question.
+      placeholder: "Under controlled conditions, how does ...?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Learner-authored hypothesis
+      description: Write this before implementation and measurement.
+      placeholder: "I predict ... because ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: variables
+    attributes:
+      label: Variables and controls
+      description: Identify the independent variable, controlled variables, and known confounders.
+      placeholder: |
+        Independent variable:
+        Controlled variables:
+        Possible confounders:
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Required evidence
+      description: What output would support or challenge the hypothesis?
+      placeholder: "Throughput, average time, allocation per operation, JFR event, GC log..."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: deliverables
+    attributes:
+      label: Deliverables
+      options:
+        - label: Correctness implementation and tests
+          required: true
+        - label: Reproducible benchmark or profiling procedure
+          required: true
+        - label: Environment capture
+          required: true
+        - label: Observation, interpretation, alternatives, and limitations
+          required: true

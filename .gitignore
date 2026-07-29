@@ -1,0 +1,19 @@
+.gradle/
+**/build/
+.tools/
+.idea/
+*.iml
+.DS_Store
+
+# JVM diagnostics
+*.jfr
+*.hprof
+hs_err_pid*
+replay_pid*
+gc.log*
+*.gc.log
+
+# Generated and raw benchmark evidence
+**/results/raw/
+**/jmh-result.*
+**/jmh-results.*
