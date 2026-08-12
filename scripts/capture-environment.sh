@@ -25,7 +25,7 @@ mkdir -p "$(dirname "${OUTPUT}")"
 
   echo
   echo "## Gradle"
-  bash "${REPOSITORY_ROOT}/scripts/gradle.sh" --version 2>&1 || true
+  "${REPOSITORY_ROOT}/gradlew" --version 2>&1 || true
 
   echo
   echo "## Operating System"

@@ -26,15 +26,13 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: "9.6.1"
 
       - name: Verify repository structure
         run: bash scripts/verify-repository.sh --structure-only
 
       - name: Run correctness tests and compile JMH sources
         run: >
-          gradle
+          ./gradlew
           :labs:001-autoboxing-allocation:test
           :labs:001-autoboxing-allocation:jmhClasses
           --no-daemon

@@ -4,6 +4,7 @@
 .idea/
 *.iml
 .DS_Store
+memo/
 
 # JVM diagnostics
 *.jfr

@@ -36,10 +36,10 @@ Human interpretation and PR approval
 Prerequisites:
 
 - JDK 25
-- `bash`
-- `curl`
-- `unzip`
 - Git
+- `bash` for the helper scripts
+
+The committed Gradle Wrapper is the build interface and downloads Gradle 9.6.1 when needed. Use `./gradlew` on macOS/Linux or `gradlew.bat` on Windows; no system Gradle installation is required.
 
 Prepare the repository:
 
@@ -56,7 +56,7 @@ bash scripts/verify-repository.sh
 Compile the first benchmark without running a full measurement:
 
 ```bash
-bash scripts/gradle.sh :labs:001-autoboxing-allocation:jmhClasses
+./gradlew :labs:001-autoboxing-allocation:jmhClasses
 ```
 
 Before running the benchmark, write your own prediction in:
@@ -71,7 +71,7 @@ Then capture the machine configuration and run the experiment:
 bash scripts/capture-environment.sh \
   labs/001-autoboxing-allocation/results/environment.txt
 
-bash scripts/gradle.sh :labs:001-autoboxing-allocation:jmh
+./gradlew :labs:001-autoboxing-allocation:jmh
 ```
 
 Generated JMH output is written under the lab's `build/reports/jmh` directory and is intentionally ignored by Git. Record only evidence-backed summaries in `results/summary.md`.
