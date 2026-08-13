@@ -3,7 +3,7 @@ set -euo pipefail
 
 REPOSITORY_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-for command_name in java curl unzip git; do
+for command_name in java git; do
   if ! command -v "${command_name}" >/dev/null 2>&1; then
     echo "Required command is missing: ${command_name}" >&2
     exit 1
@@ -15,7 +15,7 @@ java -version
 
 echo
 echo "## Gradle"
-bash "${REPOSITORY_ROOT}/scripts/gradle.sh" --version
+"${REPOSITORY_ROOT}/gradlew" --version
 
 echo
 echo "## Repository verification"

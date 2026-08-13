@@ -67,15 +67,15 @@ Never author, replace, or silently strengthen the learner's initial hypothesis. 
 ```bash
 bash scripts/codex-setup.sh
 bash scripts/verify-repository.sh
-bash scripts/gradle.sh :labs:001-autoboxing-allocation:test
-bash scripts/gradle.sh :labs:001-autoboxing-allocation:jmhClasses
+./gradlew :labs:001-autoboxing-allocation:test
+./gradlew :labs:001-autoboxing-allocation:jmhClasses
 ```
 
 Run a full benchmark only when the task requires measurement and the environment is suitable:
 
 ```bash
 bash scripts/capture-environment.sh <lab>/results/environment.txt
-bash scripts/gradle.sh <lab-gradle-path>:jmh
+./gradlew <lab-gradle-path>:jmh
 ```
 
 ## Completion report

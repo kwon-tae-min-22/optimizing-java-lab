@@ -12,6 +12,10 @@ required_files=(
   "AGENTS.md"
   "docs/study-method.md"
   "docs/environment.md"
+  "gradlew"
+  "gradlew.bat"
+  "gradle/wrapper/gradle-wrapper.jar"
+  "gradle/wrapper/gradle-wrapper.properties"
   "labs/001-autoboxing-allocation/README.md"
   "labs/001-autoboxing-allocation/AGENTS.md"
   "labs/001-autoboxing-allocation/hypothesis.md"
@@ -28,15 +32,21 @@ for path in "${required_files[@]}"; do
   fi
 done
 
+if [[ ! -x "${REPOSITORY_ROOT}/gradlew" ]]; then
+  echo "Gradle Wrapper is not executable: gradlew" >&2
+  exit 1
+fi
+
 echo "Repository structure verified."
 
 if [[ "${STRUCTURE_ONLY}" == "true" ]]; then
   exit 0
 fi
 
-bash "${REPOSITORY_ROOT}/scripts/gradle.sh" \
+"${REPOSITORY_ROOT}/gradlew" \
   :labs:001-autoboxing-allocation:test \
   :labs:001-autoboxing-allocation:jmhClasses \
+  --no-daemon \
   --stacktrace
 
 echo "Correctness tests and JMH compilation verified."

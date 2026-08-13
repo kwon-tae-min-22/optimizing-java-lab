@@ -27,10 +27,12 @@ A timing difference alone does not prove that allocation caused the difference. 
 
 ## Commands
 
+The examples use the macOS/Linux Wrapper command. On Windows, replace `./gradlew` with `gradlew.bat`.
+
 Verify correctness and benchmark compilation:
 
 ```bash
-bash scripts/gradle.sh \
+./gradlew \
   :labs:001-autoboxing-allocation:test \
   :labs:001-autoboxing-allocation:jmhClasses
 ```
@@ -45,13 +47,13 @@ bash scripts/capture-environment.sh \
 Run the benchmark:
 
 ```bash
-bash scripts/gradle.sh :labs:001-autoboxing-allocation:jmh
+./gradlew :labs:001-autoboxing-allocation:jmh
 ```
 
 Run with JMH's GC profiler for a focused local investigation:
 
 ```bash
-bash scripts/gradle.sh :labs:001-autoboxing-allocation:jmh \
+./gradlew :labs:001-autoboxing-allocation:jmh \
   --jmhArgs="-prof gc"
 ```
 

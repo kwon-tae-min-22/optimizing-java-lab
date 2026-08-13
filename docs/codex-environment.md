@@ -11,7 +11,7 @@ bash scripts/codex-setup.sh
 This command:
 
 1. checks required local commands
-2. obtains the pinned Gradle distribution when needed
+2. uses the committed Gradle Wrapper to obtain the pinned distribution when needed
 3. displays the Java and Gradle environment
 4. runs correctness tests
 5. compiles JMH benchmark sources without claiming a performance result
